@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-login
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/login
+              filters:
+                - RewritePath=/auth/login, /api/v1/login
+            - id: auth-test-admin
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/login/test-admin
+              filters:
+                - RewritePath=/auth/login, /api/v1/test-admin-role
+            - id: auth-test-professor
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/login/test-professor
+              filters:
+                - RewritePath=/auth/login, /api/v1/test-professor-role
